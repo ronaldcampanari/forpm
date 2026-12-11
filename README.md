@@ -41,12 +41,14 @@ administrador nem envia dados: só baixam daqui do GitHub.
 
 ```bash
 brew tap ronaldcampanari/forpm https://github.com/ronaldcampanari/forpm
+brew trust --cask ronaldcampanari/forpm/forpm
 brew install --cask forpm
 ```
 
-e atualize com `brew upgrade --cask forpm`. O primeiro comando só é preciso uma vez. Como o
-Homebrew marca o app como baixado da internet, na primeira abertura o macOS bloqueia como descrito
-em [Instalar](#instalar).
+e atualize com `brew upgrade --cask forpm`. Os dois primeiros comandos só são precisos uma vez. O
+`brew trust` autoriza o Homebrew (versão 7 ou mais recente) a usar este repositório; em versões
+anteriores, que não têm esse comando, pule-o. Como o Homebrew marca o app como baixado da internet,
+na primeira abertura o macOS bloqueia como descrito em [Instalar](#instalar).
 
 **O que os scripts fazem** (leia antes, se quiser: [`install.ps1`](install.ps1),
 [`install.sh`](install.sh)): baixam o instalador da
@@ -137,8 +139,9 @@ irm https://raw.githubusercontent.com/ronaldcampanari/forpm/main/install.ps1 | i
 # macOS (Terminal)
 curl -fsSL https://raw.githubusercontent.com/ronaldcampanari/forpm/main/install.sh | sh
 
-# macOS with Homebrew
+# macOS with Homebrew (skip `brew trust` before Homebrew 7)
 brew tap ronaldcampanari/forpm https://github.com/ronaldcampanari/forpm
+brew trust --cask ronaldcampanari/forpm/forpm
 brew install --cask forpm
 ```
 
