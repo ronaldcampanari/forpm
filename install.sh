@@ -31,7 +31,9 @@ main() {
 
   tmp="$(mktemp -d)"
   mnt="$tmp/volume"
-  trap 'hdiutil detach -quiet "$mnt" 2>/dev/null || true; rm -rf "$tmp"' EXIT INT TERM
+  # Limpa e preserva o código de saída (sem o "exit $st", uma falha sairia com 0).
+  trap 'st=$?; hdiutil detach -quiet "$mnt" 2>/dev/null || true; rm -rf "$tmp"; exit $st' EXIT
+  trap 'exit 130' INT TERM
 
   echo "→ Procurando a versão mais recente…"
   curl -fsSL "$BASE/SHA256SUMS.txt" -o "$tmp/SHA256SUMS.txt" || fail "não consegui baixar o SHA256SUMS.txt. Confira a internet."
@@ -41,14 +43,14 @@ main() {
   file="$(printf '%s' "$line" | awk '{print $2}')"
   version="$(printf '%s' "$file" | sed -e 's/^ForPM_//' -e 's/_universal\.dmg$//')"
 
-  echo "→ Baixando $file…"
+  echo "→ Baixando ${file}…"
   curl -fL --progress-bar "$BASE/$file" -o "$tmp/$file" || fail "o download do $file falhou."
 
   echo "→ Conferindo o SHA-256…"
   actual="$(shasum -a 256 "$tmp/$file" | awk '{print $1}')"
   [ "$actual" = "$expected" ] || fail "o SHA-256 não confere (esperado $expected, veio $actual). Nada foi instalado."
 
-  echo "→ Instalando em $dest…"
+  echo "→ Instalando em ${dest}…"
   mkdir -p "$mnt"
   hdiutil attach -quiet -nobrowse -readonly -mountpoint "$mnt" "$tmp/$file" || fail "não consegui abrir o $file."
   [ -d "$mnt/ForPM.app" ] || fail "o ForPM.app não está dentro do $file."
