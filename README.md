@@ -1,6 +1,6 @@
 # ForPM
 
-O ForPM transforma seus documentos `.docx` e apresentações `.pptx` em **modelos reutilizáveis** e
+O ForPM transforma seus documentos `.docx`, apresentações `.pptx` e planilhas `.xlsx` em **modelos reutilizáveis** e
 gera os arquivos preenchidos, um a um ou em lote a partir de uma planilha. Tudo roda **no seu
 computador**: nenhum documento é enviado para a internet, o app funciona sem conexão e a CAMPANARI
 não recebe nenhum dado seu. O ForPM é **gratuito**.
@@ -123,7 +123,7 @@ instaladores originais, sem modificação e sem cobrança. O código-fonte não 
 
 ## English
 
-ForPM turns your `.docx` documents and `.pptx` presentations into reusable templates and generates
+ForPM turns your `.docx` documents, `.pptx` presentations and `.xlsx` spreadsheets into reusable templates and generates
 the filled-in files. Everything runs **on your computer**: no document is uploaded, it works
 offline and it is **free**.
 
