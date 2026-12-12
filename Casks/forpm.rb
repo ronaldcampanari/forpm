@@ -1,11 +1,11 @@
 # Gerado por scripts/public-repo.mjs (repositório privado) a cada versão.
 cask "forpm" do
-  version "1.0.0"
-  sha256 "ef7f9200409231b034455227f240d099924a1d610a6a5096ecd34f3dbf3ec34f"
+  version "1.1.0"
+  sha256 "5ffef231f347bee5a19efa237a669e6ea5d80009b7d73d39d6af090d404e324b"
 
   url "https://github.com/ronaldcampanari/forpm/releases/download/v#{version}/ForPM_#{version}_universal.dmg"
   name "ForPM"
-  desc "Turn .docx and .pptx files into reusable templates, offline"
+  desc "Turn .docx, .pptx and .xlsx files into reusable templates, offline"
   homepage "https://github.com/ronaldcampanari/forpm"
 
   livecheck do
